@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NODEJS RESTful Shop API Docs</title>
+
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>REST Shop API</h2>
+
+    <a href="#overview">Overview</a>
+    <a href="#auth">Authentication</a>
+    <a href="#users">Users</a>
+    <a href="#products">Products</a>
+    <a href="#orders">Orders</a>
+    <a href="#models">Models</a>
+</div>
+
+<div class="main">
+
+    <button id="toggleTheme">🌙 Dark Mode</button>
+
+    <section id="overview" class="card">
+        <h1>Overview</h1>
+        <p>RESTful API built with Node.js, Express, MongoDB Atlas, JWT Authentication.</p>
+    </section>
+
+    <section id="auth" class="card">
+        <h1>Authentication</h1>
+
+        <div class="tab">
+            <button class="tab-btn active" data-tab="auth1">Header</button>
+            <button class="tab-btn" data-tab="auth2">Response</button>
+        </div>
+
+        <div class="tab-content active" id="auth1">
+<pre>Authorization: Bearer &lt;token&gt;</pre>
+        </div>
+
+        <div class="tab-content" id="auth2">
+<pre>{
+  "message": "Auth successful",
+  "token": "JWT_TOKEN"
+}</pre>
+        </div>
+    </section>
+
+    <section id="users" class="card">
+        <h1>User API</h1>
+
+        <div class="endpoint">
+            <span class="method post">POST</span> /user/signup
+            <button class="copy">Copy</button>
+
+<pre>{
+  "email": "test@gmail.com",
+  "password": "123456"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <span class="method post">POST</span> /user/login
+            <button class="copy">Copy</button>
+
+<pre>{
+  "email": "test@gmail.com",
+  "password": "123456"
+}</pre>
+        </div>
+    </section>
+
+    <section id="products" class="card">
+        <h1>Product API</h1>
+
+        <div class="endpoint">
+            <span class="method get">GET</span> /products
+        </div>
+
+        <div class="endpoint">
+            <span class="method post">POST</span> /products
+            <button class="copy">Copy</button>
+
+<pre>multipart/form-data:
+name: Laptop
+price: 50000
+productImage: file.jpg</pre>
+        </div>
+
+        <div class="endpoint">
+            <span class="method patch">PATCH</span> /products/:id
+            <button class="copy">Copy</button>
+
+<pre>[
+  {
+    "propName": "price",
+    "value": 45000
+  }
+]</pre>
+        </div>
+
+        <div class="endpoint">
+            <span class="method delete">DELETE</span> /products/:id
+        </div>
+    </section>
+
+    <section id="orders" class="card">
+        <h1>Order API</h1>
+
+        <div class="endpoint">
+            <span class="method get">GET</span> /orders
+        </div>
+
+        <div class="endpoint">
+            <span class="method post">POST</span> /orders
+            <button class="copy">Copy</button>
+
+<pre>{
+  "productId": "ID",
+  "quantity": 2
+}</pre>
+        </div>
+    </section>
+
+    <section id="models" class="card">
+        <h1>Database Models</h1>
+
+<pre>
+User:
+- email
+- password
+
+Product:
+- name
+- price
+- productImage
+
+Order:
+- product
+- quantity
+</pre>
+    </section>
+
+</div>
+
+<script src="./javsscript/app.js"></script>
+</body>
+</html>
